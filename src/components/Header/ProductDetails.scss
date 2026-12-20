@@ -148,3 +148,30 @@
         }
     }
 }
+.product-details {
+    &__actions {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 1rem;
+    }
+
+    &__documentation {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.6rem;
+        padding: 0.85rem 1.4rem;
+        border: 1px solid #0f766e;
+        border-radius: 8px;
+        color: #0f766e;
+        font-weight: 600;
+        text-decoration: none;
+        transition: all 0.2s ease;
+
+        &:hover {
+            background: #0f766e;
+            color: #fff;
+        }
+    }
+}

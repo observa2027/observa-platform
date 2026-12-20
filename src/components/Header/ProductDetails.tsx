@@ -1,9 +1,9 @@
-
-import { useParams, Link } from "react-router-dom";
+import {useParams, Link} from "react-router-dom";
 import {
     Activity,
     ArrowLeft,
     ArrowUpRight,
+    BookOpen,
     Boxes,
     CheckCircle2,
     GitBranch,
@@ -24,7 +24,8 @@ const products = {
             "Configurable dashboard",
             "Enable or disable through configuration",
         ],
-        github: "https://github.com/observa2027",
+        github: "https://github.com/observa2027/observa-dashboard",
+        documentation: "/documentation/observa/overview",
     },
     kubadmin: {
         name: "KubAdmin",
@@ -39,11 +40,12 @@ const products = {
             "Simplified management experience",
         ],
         github: "https://github.com/observa2027",
+        documentation: undefined,
     },
 };
 
 const ProductDetails = () => {
-    const { productId } = useParams<{
+    const {productId} = useParams<{
         productId: keyof typeof products;
     }>();
 
@@ -57,7 +59,7 @@ const ProductDetails = () => {
                 <div className="product-details__container">
                     <h1>Product not found</h1>
                     <Link to="/#products">
-                        <ArrowLeft size={17} />
+                        <ArrowLeft size={17}/>
                         Back to products
                     </Link>
                 </div>
@@ -75,12 +77,12 @@ const ProductDetails = () => {
                         to="/#products"
                         className="product-details__back"
                     >
-                        <ArrowLeft size={17} />
+                        <ArrowLeft size={17}/>
                         Back to products
                     </Link>
 
                     <div className="product-details__icon">
-                        <Icon size={34} />
+                        <Icon size={34}/>
                     </div>
 
                     <span className="product-details__category">
@@ -91,16 +93,29 @@ const ProductDetails = () => {
 
                     <p>{product.description}</p>
 
-                    <a
-                        href={product.github}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="product-details__cta"
-                    >
-                        <GitBranch size={18} />
-                        Explore on GitHub
-                        <ArrowUpRight size={17} />
-                    </a>
+                    <div className="product-details__actions">
+                        <a
+                            href={product.github}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="product-details__cta"
+                        >
+                            <GitBranch size={18}/>
+                            Explore on GitHub
+                            <ArrowUpRight size={17}/>
+                        </a>
+
+                        {product.documentation && (
+                            <Link
+                                to={product.documentation}
+                                className="product-details__documentation"
+                            >
+                                <BookOpen size={18}/>
+                                Read Documentation
+                                <ArrowUpRight size={17}/>
+                            </Link>
+                        )}
+                    </div>
                 </div>
             </section>
 
@@ -123,7 +138,7 @@ const ProductDetails = () => {
                                 className="product-details__feature"
                                 key={feature}
                             >
-                                <CheckCircle2 size={21} />
+                                <CheckCircle2 size={21}/>
                                 <span>{feature}</span>
                             </div>
                         ))}

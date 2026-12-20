@@ -1,0 +1,13 @@
+
+.documentation-page {
+    &__status {
+        min-height: 60vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 2rem;
+        color: #64748b;
+        font-size: 0.95rem;
+        text-align: center;
+    }
+}
