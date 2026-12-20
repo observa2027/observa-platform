@@ -1,4 +1,4 @@
 const App:() => React.JSX.Element=()=>{
-  return(<div>Hi iiiiiiiiiiiiii</div>)
+  return(<div>Hi </div>)
 }
 export default App
