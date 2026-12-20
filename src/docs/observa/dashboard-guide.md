@@ -91,4 +91,4 @@ This is useful for keeping a copy of your dashboard setup.
 
 Watch the following demonstration to see the Observa Dashboard in action.
 
-[VIDEO:product-walkthrough]
+

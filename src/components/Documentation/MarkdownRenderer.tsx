@@ -81,6 +81,11 @@ const MarkdownRenderer = ({
         ),
     };
 
+    const videoPath = resolveAssetPath(
+        "assets/videos/product-walkthrough.mp4",
+        assetBasePath,
+    );
+
     return (
         <article className="markdown-renderer">
             <ReactMarkdown
@@ -104,7 +109,7 @@ const MarkdownRenderer = ({
                     controls
                     preload="metadata"
                     playsInline
-                    src="/observa/docs/observa/assets/videos/product-walkthrough.mp4"
+                    src={videoPath}
                 >
                     Your browser does not support video playback.
                 </video>
