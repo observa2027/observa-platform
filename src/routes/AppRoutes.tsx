@@ -3,8 +3,10 @@ import { Routes, Route } from "react-router-dom";
 
 import Layout from "../components/Layout/Layout";
 import Home from "../pages/Home/Home";
-import About from "../components/Header/About.tsx";
-import Contact from "../components/Header/Contact.tsx";
+import About from "../components/Header/About";
+import Contact from "../components/Header/Contact";
+import Documentation from "../components/Header/Documentation";
+import ProductDetails from "../components/Header/ProductDetails";
 
 const AppRoutes = () => {
     return (
@@ -13,6 +15,12 @@ const AppRoutes = () => {
                 <Route path="/" element={<Home />} />
                 <Route path="/about" element={<About />} />
                 <Route path="/contact" element={<Contact />} />
+                <Route path="/documentation" element={<Documentation />} />
+
+                <Route
+                    path="/products/:productId"
+                    element={<ProductDetails />}
+                />
             </Route>
         </Routes>
     );

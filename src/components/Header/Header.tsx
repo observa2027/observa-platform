@@ -1,5 +1,6 @@
 
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import "./Header.scss";
 
 interface NavigationItem {
@@ -9,7 +10,7 @@ interface NavigationItem {
 
 const navigationItems: NavigationItem[] = [
     { label: "Home", path: "/" },
-    { label: "Products", path: "/products" },
+    { label: "Products", path: "/#products" },
     { label: "Documentation", path: "/documentation" },
     { label: "About", path: "/about" },
     { label: "Contact", path: "/contact" },
@@ -24,10 +25,10 @@ const Header = () => {
         <header className="header">
             <div className="header__container">
 
-                <a href="/" className="header__brand" onClick={closeMenu}>
+                <Link to="/" className="header__brand" onClick={closeMenu}>
                     <span className="header__logo">O</span>
                     <span className="header__brand-name">observa</span>
-                </a>
+                </Link>
 
                 <button
                     className="header__menu-toggle"
@@ -47,23 +48,23 @@ const Header = () => {
                     }`}
                 >
                     {navigationItems.map((item) => (
-                        <a
+                        <Link
                             key={item.path}
-                            href={item.path}
+                            to={item.path}
                             className="header__nav-link"
                             onClick={closeMenu}
                         >
                             {item.label}
-                        </a>
+                        </Link>
                     ))}
 
-                    <a
-                        href="/products"
+                    <Link
+                        to="/#products"
                         className="header__cta"
                         onClick={closeMenu}
                     >
                         Explore Products
-                    </a>
+                    </Link>
                 </nav>
 
             </div>
