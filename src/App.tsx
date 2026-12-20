@@ -1,4 +1,7 @@
-const App:() => React.JSX.Element=()=>{
-  return(<div>Hi  </div>)
+import Router from "./routes/Router";
+
+function App() {
+  return <Router />;
 }
-export default App
+
+export default App;
