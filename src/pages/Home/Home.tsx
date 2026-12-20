@@ -12,7 +12,7 @@ const products = [
         icon: Activity,
         className: "home__product--observa",
         path: "/products/observa",
-    }/*,
+    },
     {
         name: "KubAdmin",
         description:
@@ -21,7 +21,7 @@ const products = [
         icon: Boxes,
         className: "home__product--kubadmin",
         path: "/products/kubadmin",
-    },*/
+    },
 ];
 
 const Home = () => {
