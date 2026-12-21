@@ -26,7 +26,7 @@ const DocumentationSidebar = ({
     return (
         <nav className="documentation-sidebar">
             <div className="documentation-sidebar__heading">
-                <BookOpen size={17} />
+                <BookOpen size={20} />
                 <span>DOCUMENTATION</span>
             </div>
 

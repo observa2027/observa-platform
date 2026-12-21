@@ -1,4 +1,5 @@
-import {useParams, Link} from "react-router-dom";
+
+import { useParams, Link } from "react-router-dom";
 import {
     Activity,
     ArrowLeft,
@@ -7,45 +8,20 @@ import {
     Boxes,
     CheckCircle2,
     GitBranch,
+    Package,
 } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
+
+import products from "../../data/products.json";
 import "./ProductDetails.scss";
 
-const products = {
-    observa: {
-        name: "Observa Dashboard",
-        category: "APPLICATION OBSERVABILITY",
-        description:
-            "Simplify Spring Boot application observability with an integrated dashboard and reusable starter.",
-        icon: Activity,
-        features: [
-            "Spring Boot integration",
-            "Integrated observability dashboard",
-            "Application metrics visualization",
-            "Configurable dashboard",
-            "Enable or disable through configuration",
-        ],
-        github: "https://github.com/observa2027/observa-dashboard",
-        documentation: "/documentation/observa/overview",
-    },
-    kubadmin: {
-        name: "KubAdmin",
-        category: "KUBERNETES MANAGEMENT",
-        description:
-            "Simplify Kubernetes administration with the KubAdmin product from the Observa ecosystem.",
-        icon: Boxes,
-        features: [
-            "Kubernetes administration",
-            "Cluster management",
-            "Resource visibility",
-            "Simplified management experience",
-        ],
-        github: "https://github.com/observa2027",
-        documentation: undefined,
-    },
+const icons: Record<string, LucideIcon> = {
+    Activity,
+    Boxes,
 };
 
 const ProductDetails = () => {
-    const {productId} = useParams<{
+    const { productId } = useParams<{
         productId: keyof typeof products;
     }>();
 
@@ -59,7 +35,7 @@ const ProductDetails = () => {
                 <div className="product-details__container">
                     <h1>Product not found</h1>
                     <Link to="/#products">
-                        <ArrowLeft size={17}/>
+                        <ArrowLeft size={17} />
                         Back to products
                     </Link>
                 </div>
@@ -67,7 +43,11 @@ const ProductDetails = () => {
         );
     }
 
-    const Icon = product.icon;
+    const Icon = icons[product.icon] ?? Package;
+
+    const documentationUrl = product.documentationSlug
+        ? `/documentation/${productId}/${product.documentationSlug}`
+        : undefined;
 
     return (
         <main className="product-details">
@@ -77,12 +57,12 @@ const ProductDetails = () => {
                         to="/#products"
                         className="product-details__back"
                     >
-                        <ArrowLeft size={17}/>
+                        <ArrowLeft size={17} />
                         Back to products
                     </Link>
 
                     <div className="product-details__icon">
-                        <Icon size={34}/>
+                        <Icon size={34} />
                     </div>
 
                     <span className="product-details__category">
@@ -100,19 +80,19 @@ const ProductDetails = () => {
                             rel="noopener noreferrer"
                             className="product-details__cta"
                         >
-                            <GitBranch size={18}/>
+                            <GitBranch size={18} />
                             Explore on GitHub
-                            <ArrowUpRight size={17}/>
+                            <ArrowUpRight size={17} />
                         </a>
 
-                        {product.documentation && (
+                        {documentationUrl && (
                             <Link
-                                to={product.documentation}
+                                to={documentationUrl}
                                 className="product-details__documentation"
                             >
-                                <BookOpen size={18}/>
+                                <BookOpen size={18} />
                                 Read Documentation
-                                <ArrowUpRight size={17}/>
+                                <ArrowUpRight size={17} />
                             </Link>
                         )}
                     </div>
@@ -138,7 +118,7 @@ const ProductDetails = () => {
                                 className="product-details__feature"
                                 key={feature}
                             >
-                                <CheckCircle2 size={21}/>
+                                <CheckCircle2 size={21} />
                                 <span>{feature}</span>
                             </div>
                         ))}

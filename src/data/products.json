@@ -1,0 +1,31 @@
+{
+  "observa": {
+    "name": "Observa Dashboard",
+    "category": "APPLICATION OBSERVABILITY",
+    "description": "Simplify Spring Boot application observability with an integrated dashboard and reusable starter.",
+    "icon": "Activity",
+    "features": [
+      "Spring Boot integration",
+      "Integrated observability dashboard",
+      "Application metrics visualization",
+      "Configurable dashboard",
+      "Enable or disable through configuration"
+    ],
+    "github": "https://github.com/observa2027/observa-dashboard",
+    "documentationSlug": "overview"
+  },
+  "kubadmin": {
+    "name": "KubAdmin",
+    "category": "KUBERNETES MANAGEMENT",
+    "description": "Simplify Kubernetes administration with the KubAdmin product from the Observa ecosystem.",
+    "icon": "Boxes",
+    "features": [
+      "Kubernetes administration",
+      "Cluster management",
+      "Resource visibility",
+      "Simplified management experience"
+    ],
+    "github": "https://github.com/observa2027",
+    "documentationSlug": null
+  }
+}

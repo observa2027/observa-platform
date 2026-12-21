@@ -2,8 +2,8 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 
-import DocumentationLayout from "../../components/Documentation/DocumentationLayout";
-import { observaDocs } from "../../docs/observa/manifest";
+import DocumentationLayout from "../../components/Documentation/DocumentationLayout.tsx";
+import { observaDocs } from "../../docs/observa/manifest.ts";
 
 import "./DocumentationPage.scss";
 
@@ -15,6 +15,9 @@ const markdownFiles = import.meta.glob<string>(
     }
 );
 
+
+
+
 const DocumentationPage = () => {
     const { slug = "overview" } = useParams();
     const navigate = useNavigate();
@@ -24,7 +27,6 @@ const DocumentationPage = () => {
     const [error, setError] = useState("");
 
     const assetBasePath = `${import.meta.env.BASE_URL}docs/observa`;
-
     useEffect(() => {
         let active = true;
 

@@ -7,7 +7,7 @@ import About from "../components/Header/About";
 import Contact from "../components/Header/Contact";
 import Documentation from "../components/Header/Documentation";
 import ProductDetails from "../components/Header/ProductDetails";
-import DocumentationPage from "../components/Documentation/DocumentationPage.tsx";
+import DocumentationPage from "../pages/Documentation/DocumentationPage.tsx";
 
 const AppRoutes = () => {
     return (

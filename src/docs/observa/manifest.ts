@@ -1,32 +1,21 @@
-import type { DocumentationSection } from "../../components/Documentation/DocumentationSidebar";
+import rawObservaDocs from "./manifest.json";
 
-export const observaDocs = {
-    productId: "observa",
-    productName: "Observa Dashboard",
-    version: "1.0.0",
-    sections: [
-        {
-            title: "Introduction",
-            pages: [
-                { title: "Overview", slug: "overview" },
-                { title: "Features", slug: "features" },
-                { title: "Architecture", slug: "architecture" },
-            ],
-        },
-        {
-            title: "Getting Started",
-            pages: [
-                { title: "Getting Started", slug: "getting-started" },
-                { title: "Installation", slug: "installation" },
-                { title: "Configuration", slug: "configuration" },
-            ],
-        },
-        {
-            title: "Guides",
-            pages: [
-                { title: "Dashboard Guide", slug: "dashboard-guide" },
-                { title: "Troubleshooting", slug: "troubleshooting" },
-            ],
-        },
-    ] satisfies DocumentationSection[],
-};
+interface DocumentationPage {
+    title: string;
+    slug: string;
+}
+
+interface DocumentationSection {
+    title: string;
+    pages: DocumentationPage[];
+}
+
+interface ProductDocumentation {
+    productId: string;
+    productName: string;
+    version: string;
+    sections: DocumentationSection[];
+}
+
+export const observaDocs =
+    rawObservaDocs satisfies ProductDocumentation;
