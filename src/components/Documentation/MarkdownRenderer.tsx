@@ -82,7 +82,7 @@ const MarkdownRenderer = ({
     };
 
     const videoPath = resolveAssetPath(
-        "assets/videos/product-walkthrough.mp4",
+        "assets/videos/product-walkthrough-compressed.mp4",
         assetBasePath,
     );
 
